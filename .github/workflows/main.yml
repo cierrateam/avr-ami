@@ -20,7 +20,7 @@ jobs:
           uses: martinbeentjes/npm-get-version-action@v1.3.1
         - name: build the docker image
           id: build-docker-image
-          run: docker build -t agentvoiceresponse/avr-ami:latest -t agentvoiceresponse/avr-ami:${{ steps.package-version.outputs.current-version}} .
+          run: docker build -t cierrateam/aion-ami:latest -t cierrateam/aion-ami:${{ steps.package-version.outputs.current-version}} .
         - name: push the docker image
           id: push-docker-image
-          run: docker push agentvoiceresponse/avr-ami:latest && docker push agentvoiceresponse/avr-ami:${{ steps.package-version.outputs.current-version}}
+          run: docker push cierrateam/aion-ami:latest && docker push cierrateam/aion-ami:${{ steps.package-version.outputs.current-version}}

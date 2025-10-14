@@ -1,18 +1,21 @@
 {
-    "name": "avr-ami",
-    "version": "1.1.0",
+    "name": "aion-ami",
+    "version": "1.1.1",
     "author": "Agent Voice Response",
     "description": "Webservice to transfer or terminate a call via AMI",
     "main": "index.js",
     "scripts": {
         "start": "node .",
         "start:dev": "nodemon --inspect ./index.js",
-        "dc:build": "docker build --platform=linux/amd64 -t agentvoiceresponse/avr-ami:latest -t agentvoiceresponse/avr-ami:${npm_package_version} .",
-        "dc:push": "docker push agentvoiceresponse/avr-ami:latest && docker push agentvoiceresponse/avr-ami:${npm_package_version}"
+        "dc:build": "docker build --platform=linux/amd64 -t cierrateam/aion-ami:latest -t cierrateam/aion-ami:${npm_package_version} .",
+        "dc:build:local": "docker build --platform=linux/amd64 -t cierrateam/aion-ami:latest -t cierrateam/aion-ami:${npm_package_version} .",
+        "dc:push": "docker push cierrateam/aion-ami:latest && docker push cierrateam/aion-ami:${npm_package_version}",
+        "dc:build:push": "npm run dc:build && npm run dc:push",
+        "dc:build:push:local": "npm run dc:build:local && npm run dc:push"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/agentvoiceresponse/avr-ami.git"
+        "url": "https://github.com/cierrateam/aion-ami.git"
     },
     "dependencies": {
         "asterisk-manager": "^0.2.0",

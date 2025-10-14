@@ -1,8 +1,8 @@
-# AVR-AMI: Agent Voice Response and Asterisk Manager Interface Integration
+# aion-ami: Agent Voice Response and Asterisk Manager Interface Integration
 
 ## Overview
 
-AVR-AMI is a Node.js application that provides a seamless integration with Asterisk Manager Interface (AMI) for call control operations. It enables the management of calls through a simple API interface, allowing for call transfers, hangups, and new call origination. This service is designed to work in conjunction with Agent Voice Response's Large Language Models (LLMs) to provide intelligent call handling capabilities.
+aion-ami is a Node.js application that provides a seamless integration with Asterisk Manager Interface (AMI) for call control operations. It enables the management of calls through a simple API interface, allowing for call transfers, hangups, and new call origination. This service is designed to work in conjunction with Agent Voice Response's Large Language Models (LLMs) to provide intelligent call handling capabilities.
 
 ## Features
 
@@ -23,8 +23,8 @@ AVR-AMI is a Node.js application that provides a seamless integration with Aster
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/agentvoiceresponse/avr-ami.git
-   cd avr-ami
+   git clone https://github.com/cierrateam/aion-ami.git
+   cd aion-ami
    ```
 
 2. Install dependencies:
