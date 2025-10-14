@@ -278,14 +278,14 @@ const handleTransfer = async (req, res) => {
 };
 
 const handleOriginate = async (req, res) => {
-  const { callerid, channel, exten, context, priority } = req.body;
+  const { callerid, channel, exten, context, priority, variable } = req.body;
 
   if (!channel || !exten) {
     return res.status(422).json({ message: "channel and exten are required" });
   }
 
   try {
-    await ami.action({
+    const action = {
       action: "Originate",
       channel,
       exten,
@@ -293,7 +293,13 @@ const handleOriginate = async (req, res) => {
       priority: priority || 1,
       callerid: callerid || "Agent Voice Response <avr>",
       async: true,
-    });
+    };
+
+    if (variable) {
+      action.variable = variable;
+    }
+
+    await ami.action(action);
 
     res.status(200).json({ message: "Originate dispatched" });
   } catch (error) {
